@@ -11,7 +11,7 @@ Constitución → Spec → Clarificación → Plan → Tareas → Implementació
 - La spec manda: si algo no está en la spec, no se implementa. Si falta una decisión, para y pregunta. 
 - Un cambio de requisitos se hace primero en la spec, luego en el plan y las tareas, y por último en el código. 
 - Cada spec vive en su carpeta: `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`. 
-- Al terminar cada fase, actualiza `MEMORY.md`. 
+- Al terminar cada fase, actualiza `memory.md`.
 
 ## Plantilla de spec (spec.md) 
 ``` 
