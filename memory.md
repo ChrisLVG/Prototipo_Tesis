@@ -5,7 +5,8 @@
 ## Estado Actual
 - Hecho: modelos SQLAlchemy 2, configuración PostgreSQL por `DATABASE_URL` y estructura Alembic con metadata de `Base`.
 - Hecho: T1 y T2 implementadas y validadas; la verificación de API en ejecución queda pendiente hasta que exista su punto de entrada.
-- Pendiente: primera migración, API, conexión con opencode, procesador, generador de informes, autenticación e interfaz.
+- Hecho: migración inicial aplicada y verificada en `cupet.public`; T1/T2 completadas.
+- Pendiente: API, conexión con opencode, procesador, generador de informes, autenticación e interfaz.
 - Diseño de referencia: documento de tesis (Capítulos II y IV).
 
 ## Aprendizajes y Hallazgos
@@ -23,7 +24,7 @@
 - Modelos en la nube: solo datos ficticios o anonimizados (principio 7).
 
 ## Decisiones de Implementacion
-- Alembic en `servidor/` usa `Base.metadata` y URL `DATABASE_URL`; la primera revisión aún no se generó.
+- Alembic en `servidor/` usa `Base.metadata` y URL PostgreSQL desde settings; no había revisiones.
 - Decisión: los permisos por rol viven en código, como diccionario, no en tablas `permiso` ni `rol_permiso`.
 - Alineado: se usan nombres singulares en español, restricciones y índices declarativos.
 
@@ -35,5 +36,9 @@
 - [ ] Endpoint para subir un parte: guarda el Excel con SHA-256 y registra `recibido`.
 
 ## Entorno
-- `psycopg2-binary` ya está declarado; no se instalaron paquetes ni se probó una conexión real a PostgreSQL.
+- `POSTGRES_PASSWORD` se carga desde `.env` local ignorado por Git; `DATABASE_URL` mantiene prioridad si se define.
+- PostgreSQL local `cupet.public` se verificó vacío; usuario de conexión `postgres`.
+- Alembic autogenerate creó `alembic_version` vacía; no creó tablas de aplicación ni insertó filas.
+- Migración `bd6684f47c47` creó cinco tablas, cuatro CHECK, índices y roles IDs 1–5; revocó UPDATE/DELETE a PUBLIC en bitácora.
+- No se instalaron paquetes.
 - Para ejecutar pytest desde la raíz sin errores de importación se usa `uv run --no-sync python -m pytest`.

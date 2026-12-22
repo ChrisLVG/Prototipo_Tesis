@@ -12,6 +12,7 @@ Constitución → Spec → Clarificación → Plan → Tareas → Implementació
 - Un cambio de requisitos se hace primero en la spec, luego en el plan y las tareas, y por último en el código. 
 - Cada spec vive en su carpeta: `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`. 
 - Al terminar cada fase, actualiza `memory.md`.
+- Este flujo de trabajo solo puede saltarse con la autorizacion del usuario, aunque todo cambio debe registrarse en `memory.md`.
 
 ## Plantilla de spec (spec.md) 
 ``` 

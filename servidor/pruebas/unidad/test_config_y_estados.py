@@ -1,15 +1,42 @@
+from pathlib import Path
+
 import pytest
 
 from servidor.app.config import Settings
 from servidor.app.models import ParteOperacional, TransicionNoValida
 
 
-def test_database_url_usa_psycopg2_por_defecto(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_database_url_usa_password_del_entorno(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.delenv("DATABASE_URL", raising=False)
+    password = "p@ss:/word"
+    monkeypatch.setenv("POSTGRES_PASSWORD", password)
 
     configuracion = Settings(_env_file=None)
+    url = configuracion.sqlalchemy_url
 
-    assert configuracion.database_url.startswith("postgresql+psycopg2://")
+    assert url.drivername == "postgresql+psycopg2"
+    assert url.username == "postgres"
+    assert url.password == password
+    assert url.host == "localhost"
+    assert url.port == 5432
+    assert url.database == "cupet"
+    assert password not in str(url)
+    assert password not in repr(configuracion)
+
+
+def test_settings_lee_password_desde_archivo_env(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("POSTGRES_PASSWORD", raising=False)
+    archivo_env = tmp_path / ".env"
+    archivo_env.write_text("POSTGRES_PASSWORD=prueba-local\n", encoding="utf-8")
+
+    configuracion = Settings(_env_file=archivo_env)
+
+    assert configuracion.sqlalchemy_url.password == "prueba-local"
 
 
 def test_database_url_respeta_variable_de_entorno(
@@ -17,10 +44,36 @@ def test_database_url_respeta_variable_de_entorno(
 ) -> None:
     url = "postgresql+psycopg2://usuario@servidor/base"
     monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.delenv("POSTGRES_PASSWORD", raising=False)
 
     configuracion = Settings(_env_file=None)
 
     assert configuracion.database_url == url
+    assert str(configuracion.sqlalchemy_url) == url
+
+
+def test_database_url_falla_si_no_hay_password(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("POSTGRES_PASSWORD", raising=False)
+
+    configuracion = Settings(_env_file=None)
+
+    with pytest.raises(ValueError, match="POSTGRES_PASSWORD"):
+        configuracion.sqlalchemy_url
+
+
+def test_database_url_falla_si_password_esta_vacia(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("POSTGRES_PASSWORD", "")
+
+    configuracion = Settings(_env_file=None)
+
+    with pytest.raises(ValueError, match="no puede estar vacía"):
+        configuracion.sqlalchemy_url
 
 
 @pytest.mark.parametrize(
