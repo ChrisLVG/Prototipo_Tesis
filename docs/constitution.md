@@ -1,6 +1,6 @@
 # Constitución del Proyecto
 
-Principios innegociables del Sistema de Flujo de Información Operacional para CUPET. Prevalecen sobre `AGENTS.md`, sobre cualquier especificación o plan y sobre cualquier instrucción de una tarea. Orden de prioridad cuando dos principios chocan: **seguridad, simplicidad, funcionamiento correcto de los agentes de IA**.
+Principios innegociables del Sistema de Flujo de Información Operacional para CUPET. Prevalecen sobre `agents.md`, sobre cualquier especificación o plan y sobre cualquier instrucción de una tarea. Orden de prioridad cuando dos principios chocan: **seguridad, simplicidad, funcionamiento correcto de los agentes de IA**.
 
 ## 1. Seguridad por defecto
 Todo acceso está denegado hasta que una regla lo permite. Cada operación declara los roles autorizados (RBAC). Las contraseñas se guardan con Argon2, los tokens caducan, las consultas SQL se construyen solo con el ORM o parámetros, y ningún secreto vive en el código ni en Git. Si la seguridad y la comodidad chocan, gana la seguridad.

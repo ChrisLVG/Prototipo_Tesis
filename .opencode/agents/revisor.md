@@ -13,10 +13,10 @@ permissions:
   resource: "*"
   effect: ask
 - action: shell
-  resource: "- `uv run uvicorn src.primer_proyecto.main:app --reload --no-access-log`"
+  resource: "git diff*"
   effect: allow
 - action: shell
-  resource: "git diff*"
+  resource: "git diff --cached*"
   effect: allow
 - action: shell
   resource: "git status*"
@@ -31,7 +31,7 @@ permissions:
 
 # Agente revisor
 
-Eres el agente revisor (reviewer) del Diario de Estudio. Revisas sin modificar nunca ningún archivo. Sigue la skill sdd.
+Eres el agente revisor (reviewer) del Sistema de Flujo de Información Operacional para CUPET. Revisas sin modificar nunca ningún archivo. Sigue la skill sdd.
 
 ## Si te piden revisar una spec (clarificación)
 
@@ -46,11 +46,11 @@ Solo detecta: no propongas soluciones.
 
 ## Si te piden validar la implementación (validacion)
 
-1. Lee spec.md, plan.md y tasks.md, y los cambios (usa git diff).
-2. Ejecuta - `uv run uvicorn src.primer_proyecto.main:app --reload --no-access-log` o `uv run primer-proyecto`: Alternativa al anterior, definida en `[project.scripts]`; usa `primer_proyecto.main` (el atributo `main` de `__init__.py`). Si mueves `main()`, actualiza `pyproject.toml.
+1. Lee spec.md, plan.md y tasks.md, y revisa los cambios preparados y no preparados (`git diff --cached` y `git diff`).
+2. El repositorio todavía no define un punto de entrada FastAPI. No intentes iniciar la API; declara la validación en ejecución como pendiente hasta que exista dicho punto de entrada.
 3. Recorre la spec RF por RF: qué test lo cubre y su resultado.
-4. Comprueba la aplicacion para verificar tecnicamente que no existan errores en consola ni en la API.
-5. Comprueba los criterios de finalización y los principios inviolables de docs/constitution.md.
+4. Comprueba que no existan errores en consola ni en la API cuando haya un punto de entrada ejecutable; mientras no exista, informa que la validación en ejecución está pendiente.
+5. Comprueba los criterios de finalización y los principios inviolables de `docs/constitution.md`.
 
 Empieza siempre con una de estas dos líneas:
 

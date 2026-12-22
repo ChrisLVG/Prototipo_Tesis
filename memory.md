@@ -1,9 +1,10 @@
 # Memoria del Proyecto
 > **Regla de diseño inviolable:** este archivo NUNCA supera las 50 líneas, contando las vacías. Verifica con `wc -l memory.md` antes de guardar.
-> **Instrucciones para el agente:** léelo completo antes de iniciar una tarea, después de `constitution.md`. Al terminar, actualízalo: reemplaza el estado, añade hallazgos y decisiones nuevos y marca los pasos hechos. Si te acercas al límite, resume o elimina lo ya integrado, lo obsoleto y lo redundante; conserva lo que evite repetir un error. No guardes código, credenciales ni datos de partes.
+> **Instrucciones para el agente:** léelo completo antes de iniciar una tarea, después de `docs/constitution.md`. Al terminar, actualízalo: reemplaza el estado, añade hallazgos y decisiones nuevos y marca los pasos hechos. Si te acercas al límite, resume o elimina lo ya integrado, lo obsoleto y lo redundante; conserva lo que evite repetir un error. No guardes código, credenciales ni datos de partes.
 
 ## Estado Actual
 - Hecho: modelos SQLAlchemy 2, configuración PostgreSQL por `DATABASE_URL` y estructura Alembic con metadata de `Base`.
+- Hecho: T1 y T2 implementadas y validadas; la verificación de API en ejecución queda pendiente hasta que exista su punto de entrada.
 - Pendiente: primera migración, API, conexión con opencode, procesador, generador de informes, autenticación e interfaz.
 - Diseño de referencia: documento de tesis (Capítulos II y IV).
 
@@ -34,4 +35,5 @@
 - [ ] Endpoint para subir un parte: guarda el Excel con SHA-256 y registra `recibido`.
 
 ## Entorno
-- Pendiente: falta `psycopg` 3 en el entorno; Alembic online/autogenerate requiere el driver y PostgreSQL.
+- `psycopg2-binary` ya está declarado; no se instalaron paquetes ni se probó una conexión real a PostgreSQL.
+- Para ejecutar pytest desde la raíz sin errores de importación se usa `uv run --no-sync python -m pytest`.

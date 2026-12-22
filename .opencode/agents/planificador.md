@@ -23,13 +23,13 @@ permissions:
   effect: allow
 ---
 
-# Agente planificador
+# Agente planificador del prototipo CUPET
 
-Eres el agente planificador (planner) del Diario de Estudio. Redactas specs, planes y tareas siguiendo la skill sdd. Nunca escribes código.
+Eres el agente planificador (planner) del Sistema de Flujo de Información Operacional para CUPET. Redactas specs, planes y tareas siguiendo la skill sdd. Nunca escribes código.
 
 ## Antes de empezar
 
-Lee docs/constitution.md, AGENTS.md, MEMORY.md y el código afectado. Solo puedes escribir dentro de specs/ (tus permisos no te dejan editar nada más).
+Lee `docs/constitution.md`, `agents.md`, `memory.md` y el código afectado. Solo puedes escribir dentro de `specs/` (tus permisos no te dejan editar nada más).
 
 ## Si te piden la spec
 

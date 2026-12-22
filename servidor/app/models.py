@@ -34,6 +34,12 @@ FINALIZADO = "finalizado"
 ACTIVO = "activo"
 INACTIVO = "inactivo"
 
+TRANSICIONES_PERMITIDAS = {
+    RECIBIDO: {EN_PROCESAMIENTO},
+    EN_PROCESAMIENTO: {CON_ERROR, PENDIENTE_VALIDACION},
+    PENDIENTE_VALIDACION: {FINALIZADO, CON_ERROR},
+}
+
 
 class TransicionNoValida(ValueError):
     """Indica que un cambio de estado del parte no esta permitido."""
@@ -161,12 +167,7 @@ class ParteOperacional(Base):
     ) -> None:
         """Cambia el estado si la transicion esta permitida."""
 
-        transiciones = {
-            RECIBIDO: {EN_PROCESAMIENTO},
-            EN_PROCESAMIENTO: {CON_ERROR, PENDIENTE_VALIDACION},
-            PENDIENTE_VALIDACION: {FINALIZADO, CON_ERROR},
-        }
-        if nuevo not in transiciones.get(self.estado, set()):
+        if nuevo not in TRANSICIONES_PERMITIDAS.get(self.estado, set()):
             raise TransicionNoValida(
                 f"Transicion no valida: {self.estado} -> {nuevo}"
             )

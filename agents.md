@@ -9,16 +9,16 @@ Principio de diseño: el backend (FastAPI) controla el flujo y la base de datos;
 - **Lenguaje:** Python 3.12, dentro del entorno virtual `.venv` del proyecto.
 - **Backend:** FastAPI y Uvicorn, con Pydantic v2 y `pydantic-settings` para la configuración.
 - **Archivos recibidos:** `python-multipart` (carga de archivos) y `openpyxl` (lectura de Excel `.xlsx`).
-- **Base de datos:** PostgreSQL, con SQLAlchemy 2 (ORM), Alembic (migraciones) y `psycopg[binary]` (controlador, URL `postgresql+psycopg://`).
+- **Base de datos:** PostgreSQL, con SQLAlchemy 2 (ORM), Alembic (migraciones) y `psycopg2-binary` (controlador, URL `postgresql+psycopg2://`).
 - **Cliente HTTP hacia opencode:** `httpx`.
 - **Pruebas:** `pytest`.
-- **Agentes:** opencode en modo servidor (`opencode serve`), con los agentes definidos en `.opencode/agents/` y sus skills en `.opencode/skills/<nombre>/SKILL.md`. Los modelos son los configurados en opencode; no se alojan modelos en esta máquina.
+- **Agentes:** opencode en modo servidor (`opencode serve`), con los agentes definidos en `.opencode/agents/` y las skills del proyecto en `.agents/skills/<nombre>/SKILL.md`. Los modelos son los configurados en opencode; no se alojan modelos en esta máquina.
 - **Fuera de esta fase:** autenticación JWT y RBAC, cola de tareas (Celery y Redis), generación de `.pptx` y `.docx`, y el cliente React. No se instalan hasta que se pida.
 
 ## Estructura del Proyecto
 
-- `AGENTS.md`: este archivo.
-- `constitution.md`: principios innegociables del proyecto; se lee antes de planificar o redactar especificaciones.
+- `agents.md`: este archivo.
+- `docs/constitution.md`: principios innegociables del proyecto; se lee antes de planificar o redactar especificaciones.
 - `memory.md`: memoria persistente del proyecto entre sesiones.
 - `servidor/app/main.py`: crea la aplicación FastAPI y registra las rutas.
 - `servidor/app/config.py`: configuración leída de variables de entorno.
@@ -30,7 +30,7 @@ Principio de diseño: el backend (FastAPI) controla el flujo y la base de datos;
 - `servidor/migraciones/`: migraciones de Alembic.
 - `servidor/pruebas/`: `unidad/` e `integracion/`.
 - `almacen/partes/`: archivos Excel originales, tal como se recibieron (no se versionan en Git).
-- `.opencode/agents/` y `.opencode/skills/`: definición de los agentes y sus skills.
+- `.opencode/agents/` y `.agents/skills/`: definición de los agentes y sus skills.
 
 ## Comandos
 
@@ -50,9 +50,9 @@ cd servidor
 alembic revision --autogenerate -m "descripcion"
 alembic upgrade head
 
-# Pruebas
-pytest
-pytest servidor/pruebas/unidad -q
+# Pruebas (desde la raíz; --no-sync evita modificar el entorno)
+uv run --no-sync python -m pytest
+uv run --no-sync python -m pytest servidor/pruebas/unidad -q
 ```
 
 ## Convenciones
@@ -90,7 +90,7 @@ pytest servidor/pruebas/unidad -q
 
 ## Flujo de Trabajo y Memoria
 
-- OBLIGATORIO: antes de planificar, redactar una especificación o escribir código, lee `constitution.md`. Sus principios prevalecen sobre este archivo y sobre cualquier plan, especificación o instrucción. Todo plan y toda especificación deben indicar qué principios aplican y cumplirlos; si una tarea los contradice, detente y avisa en lugar de continuar.
+- OBLIGATORIO: antes de planificar, redactar una especificación o escribir código, lee `docs/constitution.md`. Sus principios prevalecen sobre este archivo y sobre cualquier plan, especificación o instrucción. Todo plan y toda especificación deben indicar qué principios aplican y cumplirlos; si una tarea los contradice, detente y avisa en lugar de continuar.
 - Antes de iniciar una tarea, lee `memory.md` para conocer el estado actual y las decisiones previas.
 - Trabaja en pasos pequeños: indica el plan en pocas líneas, implementa, ejecuta `pytest` y corrige antes de continuar.
 - Al finalizar cada tarea, actualiza `memory.md` con lo realizado, las decisiones tomadas, los problemas abiertos y los próximos pasos. Conserva lo anterior que siga vigente.
