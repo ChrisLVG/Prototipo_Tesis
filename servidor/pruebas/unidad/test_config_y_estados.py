@@ -76,6 +76,38 @@ def test_database_url_falla_si_password_esta_vacia(
         configuracion.sqlalchemy_url
 
 
+def test_settings_lee_configuracion_opencode_desde_archivo_env(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("OPENCODE_URL", raising=False)
+    monkeypatch.delenv("OPENCODE_PASSWORD", raising=False)
+    archivo_env = tmp_path / ".env"
+    archivo_env.write_text(
+        "OPENCODE_URL=http://127.0.0.1:4096\n"
+        "OPENCODE_PASSWORD=secreto-prueba\n",
+        encoding="utf-8",
+    )
+
+    configuracion = Settings(_env_file=archivo_env)
+
+    assert configuracion.opencode_url == "http://127.0.0.1:4096"
+    assert configuracion.opencode_password.get_secret_value() == "secreto-prueba"
+    assert "secreto-prueba" not in repr(configuracion)
+
+
+def test_settings_permite_ausencia_de_configuracion_opencode(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("OPENCODE_URL", raising=False)
+    monkeypatch.delenv("OPENCODE_PASSWORD", raising=False)
+
+    configuracion = Settings(_env_file=None)
+
+    assert configuracion.opencode_url is None
+    assert configuracion.opencode_password is None
+
+
 @pytest.mark.parametrize(
     ("estado_actual", "estado_nuevo"),
     [

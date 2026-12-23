@@ -7,7 +7,7 @@
 - Hecho: T1 y T2 implementadas y validadas; la verificación de API en ejecución queda pendiente hasta que exista su punto de entrada.
 - Hecho: migración inicial aplicada y verificada en `cupet.public`; T1/T2 completadas.
 - Hecho: esquema Pydantic mínimo en `servidor/app/agentes/esquemas.py`; exige la hoja `Produccion` y conserva campos variables.
-- Pendiente: API, conexión con opencode, procesador, generador de informes, autenticación e interfaz.
+- Pendiente: endpoint FastAPI para invocar el cliente, procesador, generador de informes, autenticación e interfaz.
 - Diseño de referencia: documento de tesis (Capítulos II y IV).
 
 ## Aprendizajes y Hallazgos
@@ -35,6 +35,11 @@
 - [ ] Implementar métricas operacionales en fases posteriores.
 - [ ] Probar el agente extractor a mano en opencode con un parte ficticio y fijar su esquema JSON.
 - [ ] Endpoint para subir un parte: guarda el Excel con SHA-256 y registra `recibido`.
+
+## Trabajo en Curso
+- Cliente opencode V2: `.env` local ignorado por Git ya contiene URL y contraseña; no conservar sus valores.
+- Aclarado: AsyncClient, polling 0.5 s/timeout 5 min; valida y devuelve solo el consolidado identificado por `pendientes_confirmar`; backend guarda archivos por hoja y consolidado.
+- Cliente OpenCode V2 T1 completado; suite: 35 pasaron; `.env` intacto. Endpoint solicitado; faltan `main.py` y rutas, pendiente aclarar contrato y acceso.
 
 ## Entorno
 - `POSTGRES_PASSWORD` se carga desde `.env` local ignorado por Git; `DATABASE_URL` mantiene prioridad si se define.

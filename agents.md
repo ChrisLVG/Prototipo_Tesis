@@ -11,6 +11,8 @@ Principio de diseño: el backend (FastAPI) controla el flujo y la base de datos;
 - **Archivos recibidos:** `python-multipart` (carga de archivos) y `openpyxl` (lectura de Excel `.xlsx`).
 - **Base de datos:** PostgreSQL, con SQLAlchemy 2 (ORM), Alembic (migraciones) y `psycopg2-binary` (controlador, URL `postgresql+psycopg2://`).
 - **Cliente HTTP hacia opencode:** `httpx`.
+- **Configuración de opencode:** `OPENCODE_URL` y `OPENCODE_PASSWORD` se leen
+  desde `.env`, que permanece local e ignorado por Git.
 - **Pruebas:** `pytest`.
 - **Agentes:** opencode en modo servidor (`opencode serve`), con los agentes definidos en `.opencode/agents/` y las skills del proyecto en `.agents/skills/<nombre>/SKILL.md`. Los modelos son los configurados en opencode; no se alojan modelos en esta máquina.
 - **Fuera de esta fase:** autenticación JWT y RBAC, cola de tareas (Celery y Redis), generación de `.pptx` y `.docx`, y el cliente React. No se instalan hasta que se pida.

@@ -15,6 +15,8 @@ class Settings(BaseSettings):
 
     database_url: str | None = Field(default=None, repr=False)
     postgres_password: SecretStr | None = Field(default=None, repr=False)
+    opencode_url: str | None = Field(default=None, repr=False)
+    opencode_password: SecretStr | None = Field(default=None, repr=False)
 
     model_config = SettingsConfigDict(
         env_file=_PROJECT_ROOT / ".env",
