@@ -7,12 +7,13 @@ description: Úsala siempre que trabajes con Spec-Driven Development en este pro
 ## Flujo 
 Constitución → Spec → Clarificación → Plan → Tareas → Implementación → Validación → Cambio. 
 
+- Antes de usar este flujo de trabajo se le pregunta al usuario si desea aplicarlo, de lo contrario no se aplica, aunque todo cambio debe registrarse en `memory.md`, y si se debe de leer la `constitution.md` para hacer cualquier cambio en el proyecto.
 - Nunca pases a la siguiente fase sin la aprobación explícita del usuario. 
 - La spec manda: si algo no está en la spec, no se implementa. Si falta una decisión, para y pregunta. 
 - Un cambio de requisitos se hace primero en la spec, luego en el plan y las tareas, y por último en el código. 
 - Cada spec vive en su carpeta: `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`. 
 - Al terminar cada fase, actualiza `memory.md`.
-- Este flujo de trabajo solo puede saltarse con la autorizacion del usuario, aunque todo cambio debe registrarse en `memory.md`.
+
 
 ## Plantilla de spec (spec.md) 
 ``` 

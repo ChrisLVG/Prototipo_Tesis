@@ -6,6 +6,7 @@
 - Hecho: modelos SQLAlchemy 2, configuración PostgreSQL por `DATABASE_URL` y estructura Alembic con metadata de `Base`.
 - Hecho: T1 y T2 implementadas y validadas; la verificación de API en ejecución queda pendiente hasta que exista su punto de entrada.
 - Hecho: migración inicial aplicada y verificada en `cupet.public`; T1/T2 completadas.
+- Hecho: esquema Pydantic mínimo en `servidor/app/agentes/esquemas.py`; exige la hoja `Produccion` y conserva campos variables.
 - Pendiente: API, conexión con opencode, procesador, generador de informes, autenticación e interfaz.
 - Diseño de referencia: documento de tesis (Capítulos II y IV).
 
