@@ -4,10 +4,10 @@
 
 ## Estado Actual
 - Hecho: modelos SQLAlchemy 2, configuración PostgreSQL por `DATABASE_URL` y estructura Alembic con metadata de `Base`.
-- Hecho: T1 y T2 implementadas y validadas; la verificación de API en ejecución queda pendiente hasta que exista su punto de entrada.
-- Hecho: migración inicial aplicada y verificada en `cupet.public`; T1/T2 completadas.
-- Hecho: esquema Pydantic mínimo en `servidor/app/agentes/esquemas.py`; exige la hoja `Produccion` y conserva campos variables.
-- Pendiente: endpoint FastAPI para invocar el cliente, procesador, generador de informes, autenticación e interfaz.
+- Hecho: T1–T5 implementadas y validadas; Swagger responde y la carga falla cerrada por defecto.
+- Hecho: esquema Pydantic dinámico en `servidor/app/agentes/esquemas.py`; valida hojas no vacías sin exigir un nombre fijo.
+- Pendiente: agentes Procesador y Generador de informes, autenticación e interfaz.
+- Autorizado endpoint de carga sin autenticación solo en modo de pruebas explícito, desde loopback y hasta 20 MB; guardar original intacto con SHA-256.
 - Diseño de referencia: documento de tesis (Capítulos II y IV).
 
 ## Aprendizajes y Hallazgos
@@ -18,8 +18,7 @@
 
 ## Decisiones de Arquitectura
 - El backend (FastAPI) orquesta el flujo y es el único que escribe en la base de datos; opencode solo ejecuta los agentes.
-- Los agentes no tienen terminal ni edición de archivos: el backend les pasa el contenido ya leído y ellos devuelven solo JSON validado con Pydantic.
-- Todo acceso a opencode pasa por `cliente_opencode.py`; `cliente_simulado.py` permite probar sin modelo.
+- Todo acceso a opencode pasa por `cliente_opencode.py`; las pruebas inyectan un adaptador simulado sin modelo.
 - Los informes `.pptx` y `.docx` los construye el backend a partir del contenido que redacta el agente generador.
 - PostgreSQL desde el inicio por el uso de JSONB. Sin Celery ni Redis en el prototipo: cola sencilla basada en el estado del parte.
 - Modelos en la nube: solo datos ficticios o anonimizados (principio 7).
@@ -34,17 +33,17 @@
 - [ ] Implementar `historico_estado_parte` y conservar `id_parte_original` para trazabilidad.
 - [ ] Implementar métricas operacionales en fases posteriores.
 - [ ] Probar el agente extractor a mano en opencode con un parte ficticio y fijar su esquema JSON.
-- [ ] Endpoint para subir un parte: guarda el Excel con SHA-256 y registra `recibido`.
+- [x] Exponer el endpoint local de carga y validar Swagger con el modo desactivado.
 
 ## Trabajo en Curso
-- Cliente opencode V2: `.env` local ignorado por Git ya contiene URL y contraseña; no conservar sus valores.
-- Aclarado: AsyncClient, polling 0.5 s/timeout 5 min; valida y devuelve solo el consolidado identificado por `pendientes_confirmar`; backend guarda archivos por hoja y consolidado.
-- Cliente OpenCode V2 T1 completado; suite: 35 pasaron; `.env` intacto. Endpoint solicitado; faltan `main.py` y rutas, pendiente aclarar contrato y acceso.
+- Cliente V2: `.env` local ignorado contiene URL/clave (no conservar valores); SSE `/api/event` hasta `idle` (timeout 5 min), luego lee y valida el consolidado.
+- Enmienda autorizada para pruebas: Extractor ejecuta solo `estado.py`, `preextraer.py` y `volcar_hoja.py` en copia aislada; JSON derivados limitados a esa carga, original inmutable y sin acceso a DB.
+- Aclarado para el endpoint: adaptar `SalidaAgente` a las hojas reales con validación estructural; devolver solo el consolidado; usar SHA-256 internamente para reutilizar el resultado idéntico aunque cambie el nombre.
+- T1–T5 de spec 004 completadas; suite: 62 aprobadas. Limpieza autorizada: cuatro carpetas SHA-256 eliminadas tras detener la API; archivo temporal externo preservado.
 
 ## Entorno
 - `POSTGRES_PASSWORD` se carga desde `.env` local ignorado por Git; `DATABASE_URL` mantiene prioridad si se define.
 - PostgreSQL local `cupet.public` se verificó vacío; usuario de conexión `postgres`.
-- Alembic autogenerate creó `alembic_version` vacía; no creó tablas de aplicación ni insertó filas.
 - Migración `bd6684f47c47` creó cinco tablas, cuatro CHECK, índices y roles IDs 1–5; revocó UPDATE/DELETE a PUBLIC en bitácora.
 - No se instalaron paquetes.
 - Para ejecutar pytest desde la raíz sin errores de importación se usa `uv run --no-sync python -m pytest`.

@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     postgres_password: SecretStr | None = Field(default=None, repr=False)
     opencode_url: str | None = Field(default=None, repr=False)
     opencode_password: SecretStr | None = Field(default=None, repr=False)
+    modo_pruebas: bool = Field(default=False)
+    directorio_partes: Path = Field(
+        default=_PROJECT_ROOT / "almacen" / "partes"
+    )
 
     model_config = SettingsConfigDict(
         env_file=_PROJECT_ROOT / ".env",

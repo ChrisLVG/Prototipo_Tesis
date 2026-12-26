@@ -1,8 +1,6 @@
 """Esquemas para validar las salidas de los agentes."""
 
-from typing import Self
-
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class HojaDocumento(BaseModel):
@@ -12,11 +10,20 @@ class HojaDocumento(BaseModel):
 
     model_config = ConfigDict(extra="allow")
 
+    @field_validator("nombre")
+    @classmethod
+    def validar_nombre(cls, nombre: str) -> str:
+        """Rechaza nombres de hoja vacios o compuestos solo por espacios."""
+
+        if not nombre.strip():
+            raise ValueError("El nombre de hoja no puede estar vacio.")
+        return nombre
+
 
 class DocumentoProcesado(BaseModel):
     """Contiene la estructura de hojas reconocidas en el documento."""
 
-    hojas: list[HojaDocumento]
+    hojas: list[HojaDocumento] = Field(min_length=1)
 
     model_config = ConfigDict(extra="allow")
 
@@ -25,16 +32,6 @@ class SalidaAgente(BaseModel):
     """Valida la estructura minima comun de la salida del agente."""
 
     documento: DocumentoProcesado
+    pendientes_confirmar: list[str]
 
     model_config = ConfigDict(extra="allow")
-
-    @model_validator(mode="after")
-    def validar_hoja_produccion(self) -> Self:
-        """Exige que el documento incluya la hoja Produccion."""
-
-        if not any(
-            hoja.nombre.strip().casefold() == "produccion"
-            for hoja in self.documento.hojas
-        ):
-            raise ValueError("El documento debe incluir una hoja llamada 'Produccion'.")
-        return self

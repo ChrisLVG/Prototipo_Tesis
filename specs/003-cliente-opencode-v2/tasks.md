@@ -30,9 +30,9 @@ consolidado validado y deja la escritura de archivos al backend.
 - Respetar el contrato local confirmado: crear la sesión con `agent`, leer
   `data.id`, enviar `{"text": entrada}` y recorrer `data`/`cursor.next` de los
   mensajes `assistant`.
-- Reconocer el consolidado por `pendientes_confirmar` en la raíz; ignorar los
-  JSON por hoja como resultado y validar solo el consolidado con
-  `SalidaAgente`.
+- Reconocer el consolidado por `pendientes_confirmar` en la raíz y ausencia de
+  `documento.hoja` y `documento.modulo`; ignorar los JSON por hoja como
+  resultado y validar solo el consolidado con `SalidaAgente`.
 - Exigir el marcador separado exacto `informacion extraida` y un único
   consolidado válido.
 - Hacer visibles los errores de configuración, HTTP, conexión, identificador,

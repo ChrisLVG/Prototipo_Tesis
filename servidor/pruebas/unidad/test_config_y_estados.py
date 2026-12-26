@@ -108,6 +108,31 @@ def test_settings_permite_ausencia_de_configuracion_opencode(
     assert configuracion.opencode_password is None
 
 
+def test_settings_endpoint_pruebas_desactivado_por_defecto(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("MODO_PRUEBAS", raising=False)
+    monkeypatch.delenv("DIRECTORIO_PARTES", raising=False)
+
+    configuracion = Settings(_env_file=None)
+
+    assert configuracion.modo_pruebas is False
+    assert configuracion.directorio_partes.name == "partes"
+
+
+def test_settings_endpoint_permite_configurar_almacenamiento(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("MODO_PRUEBAS", "true")
+    monkeypatch.setenv("DIRECTORIO_PARTES", str(tmp_path))
+
+    configuracion = Settings(_env_file=None)
+
+    assert configuracion.modo_pruebas is True
+    assert configuracion.directorio_partes == tmp_path
+
+
 @pytest.mark.parametrize(
     ("estado_actual", "estado_nuevo"),
     [

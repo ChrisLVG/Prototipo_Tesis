@@ -19,7 +19,8 @@ el agente terminó.
   módulo. Si el mismo módulo aparece en más de una hoja, la clave usa el
   formato `<modulo>__<hoja>`.
 - JSON consolidado: mensaje que reúne todos los módulos del documento, incluye
-  `version_skill` y la clave raíz global `pendientes_confirmar`.
+  `version_skill` y la clave raíz global `pendientes_confirmar`, y cuyo objeto
+  `documento` no contiene los campos `hoja` ni `modulo`.
 - Marcador de fin: mensaje separado del agente cuyo contenido exacto es
   `informacion extraida`.
 
@@ -53,9 +54,11 @@ el agente terminó.
   separado, posterior a los mensajes JSON; la espera termina como máximo
   5 minutos (300 segundos) después del envío del prompt.
 - RF-5: CUANDO recibe los mensajes JSON, EL SISTEMA identifica el consolidado
-  por la presencia de la clave raíz `pendientes_confirmar`, valida únicamente
-  ese JSON con el esquema actual `SalidaAgente` y devuelve el objeto
-  consolidado decodificado, sin incluir los JSON por hoja ni el marcador.
+  por la presencia de la clave raíz `pendientes_confirmar` y la ausencia de
+  `hoja` y `modulo` en `documento`; ignora como candidatos los JSON por hoja
+  que contienen esos dos campos, valida únicamente el candidato consolidado
+  con `SalidaAgente` y devuelve el objeto decodificado sin incluir los JSON
+  por hoja ni el marcador.
 - RF-6: SI la sesión no incluye identificador, la autenticación falla, ocurre
   un error HTTP o de conexión, falta el JSON consolidado, hay más de un
   candidato a consolidado, este no es JSON válido o no cumple el esquema, o no
@@ -73,8 +76,9 @@ el agente terminó.
 
 - El mensaje `informacion extraida` es una señal de control separada, no parte
   de ningún JSON.
-- Los JSON por hoja no se devuelven ni se validan con `SalidaAgente`; solo se
-  valida el único JSON consolidado.
+- Los JSON por hoja pueden incluir `pendientes_confirmar`; no se devuelven ni
+  se validan con `SalidaAgente` cuando contienen `documento.hoja` y
+  `documento.modulo`. Solo se valida el único candidato consolidado.
 - Si llega el marcador sin un JSON consolidado válido, o llegan varios
   candidatos a consolidado, la ejecución falla.
 - Si el servidor no responde antes del límite de 5 minutos, la ejecución falla
@@ -101,7 +105,8 @@ el agente terminó.
 
 - El flujo crea una sesión, envía el prompt y lee sus mensajes usando V2.
 - Solo devuelve el JSON consolidado validado con `SalidaAgente` tras recibir
-  el marcador separado; los JSON por hoja no se devuelven.
+  el marcador separado; ignora JSON por hoja aunque también incluyan
+  `pendientes_confirmar`.
 - Los errores HTTP, de conexión, autenticación, formato y timeout no se
   convierten en resultados exitosos.
 - Las pruebas verifican el flujo correcto, autenticación, selección y

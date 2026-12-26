@@ -59,7 +59,7 @@ se valida con `SalidaAgente`, cuyo esquema el usuario confirmó.
 - Leer de `data` los mensajes `assistant` y sus elementos de texto en
   `content`. Decodificar los JSON recibidos; ignorar los JSON por hoja para el
   resultado y reconocer el consolidado por la clave raíz
-  `pendientes_confirmar`.
+  `pendientes_confirmar` cuando `documento` no contiene `hoja` ni `modulo`.
 - Terminar solo cuando exista exactamente un candidato consolidado y se haya
   recibido, en un mensaje separado posterior, el marcador literal
   `informacion extraida`. Validar únicamente el consolidado con
@@ -101,8 +101,9 @@ devolver el modelo validado
 
 ## Casos límite y riesgos
 
-- La respuesta puede incluir varios JSON por hoja antes del consolidado; no
-  deben confundirse con el candidato que contiene `pendientes_confirmar`.
+- Los JSON por hoja también pueden contener `pendientes_confirmar`; se
+  distinguen del consolidado por los campos `documento.hoja` y
+  `documento.modulo`.
 - Un marcador sin consolidado, varios consolidados o un consolidado que no
   valida son errores, no resultados parciales.
 - El timeout limita el flujo completo de espera, no cada sondeo por separado.
@@ -119,8 +120,9 @@ devolver el modelo validado
   ausencia de valores y que `repr` no revele la contraseña (RF-1, RNF-1).
 - Probar el orden de creación de sesión, envío de prompt y consultas GET,
   incluyendo credenciales Basic con usuario `opencode` (RF-1–RF-4, RNF-2).
-- Probar varios JSON por hoja, un único consolidado, selección por
-  `pendientes_confirmar`, recepción del marcador y validación Pydantic (RF-4,
+- Probar varios JSON por hoja que incluyen `pendientes_confirmar`, un único
+  consolidado, selección por ausencia de `documento.hoja` y
+  `documento.modulo`, recepción del marcador y validación Pydantic (RF-4,
   RF-5).
 - Probar identificador faltante, HTTP 401/errores de transporte, JSON
   consolidado inválido, cero o varios consolidados, esquema inválido y timeout
